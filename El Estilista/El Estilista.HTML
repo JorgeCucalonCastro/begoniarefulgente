@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>El Estilista — Barbería Premium | El Estilista</title>
+  <meta name="description" content="El Estilista — Barbería premium. Reserva online, galería, equipo profesional y contacto. Calidad y estilo en cada corte." />
+  <meta name="keywords" content="barbería, cortes, reserva, El Estilista, premium" />
+  <link rel="icon" href="assets/favicon.png" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="El Estilista — Barbería Premium" />
+  <meta property="og:description" content="Reserva online y conoce nuestro equipo. Calidad y estilo en cada corte." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta property="og:type" content="website" />
+  <!-- JSON-LD (SEO local business) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Barbershop",
+    "name": "El Estilista",
+    "image": "assets/og-image.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle Principal 123",
+      "addressLocality": "Tu Ciudad",
+      "addressRegion": "Tu Región",
+      "postalCode": "00000",
+      "addressCountry": "EC"
+    },
+    "telephone": "+593999999999",
+    "priceRange": "$$",
+    "description": "Barbería premium. Reserva online, equipo profesional y productos exclusivos."
+  }
+  </script>
+
+  <style>
+  /* ---------- Reset básico ---------- */
+  :root{
+    --petroleo: #114b4f; /* azul petróleo oscuro */
+    --petroleo-2: #0f6b6b;
+    --plata: #cfd6d8;
+    --bg: #f7f7f8;
+    --accent: var(--plata);
+    --max-width: 1100px;
+    --radius: 10px;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background: linear-gradient(180deg,var(--bg), #fff);
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+    padding-bottom:50px;
+  }
+
+  a{color:inherit}
+  img{max-width:100%;height:auto;display:block}
+
+  /* ---------- Contenedor ---------- */
+  .wrap{max-width:var(--max-width);margin:0 auto;padding:28px;}
+
+  /* ---------- Header / Hero ---------- */
+  header.site-header{
+    background: linear-gradient(180deg, rgba(17,75,79,0.98), rgba(15,107,107,0.85));
+    color:var(--plata);
+    padding:28px;
+    border-radius:14px;
+    margin-bottom:22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .brand{
+    display:flex;align-items:center;gap:18px;
+  }
+  .brand img.logo{width:84px;height:84px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,0.02);padding:8px}
+  .brand-title h1{margin:0;font-size:26px;letter-spacing:1px}
+  .brand-title p{margin:4px 0 0;color:rgba(255,255,255,0.85)}
+
+  nav.top-nav{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}
+  nav.top-nav a{color:var(--plata);text-decoration:none;padding:8px 12px;border-radius:8px;opacity:0.95}
+  nav.top-nav a:hover{background:rgba(255,255,255,0.05)}
+
+  .hero{
+    display:flex;gap:28px;align-items:center;justify-content:space-between;margin-top:18px;
+    flex-wrap:wrap;
+  }
+  .hero-left{flex:1;min-width:260px}
+  .hero-cta{margin-top:12px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:12px 18px;border-radius:12px;background:var(--plata);color:var(--petroleo);font-weight:600;text-decoration:none;border:0;cursor:pointer;
+  }
+  .btn-outline{background:transparent;color:var(--plata);border:1px solid rgba(255,255,255,0.12)}
+  .hero-right{width:360px;min-width:200px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,0.02);padding:12px}
+
+  /* ---------- Secciones ---------- */
+  section{margin:26px 0;padding:18px;border-radius:12px;background:#fff;box-shadow:0 6px 20px rgba(15,20,25,0.04)}
+  h2{margin:0 0 14px;font-size:20px;color:var(--petroleo)}
+
+  /* Grid servicios */
+  .grid{display:grid;gap:12px}
+  .cols-3{grid-template-columns:repeat(3,1fr)}
+  .cols-2{grid-template-columns:repeat(2,1fr)}
+  .service{padding:14px;border-radius:10px;border:1px solid #eef2f3;background:linear-gradient(180deg,#fff,#fbfbfb)}
+  .price{font-weight:700;color:var(--petroleo)}
+
+  /* Equipo */
+  .team{display:flex;gap:12px;flex-wrap:wrap}
+  .member{width:180px;padding:12px;border-radius:10px;text-align:center}
+  .member img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 8px;border:4px solid #fff;box-shadow:0 8px 18px rgba(17,75,79,0.06)}
+
+  /* Galería */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+
+  /* Reservas */
+  .booking{display:flex;gap:12px;flex-wrap:wrap}
+  .booking form{flex:1;min-width:260px}
+  .form-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .form-row input,.form-row select,textarea{
+    width:100%;padding:10px;border-radius:8px;border:1px solid #dfe7e8;background:#fff
+  }
+
+  /* Contacto */
+  .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+
+  /* Footer */
+  footer{margin-top:20px;padding:18px;text-align:center;color:#6b6b6b;font-size:14px}
+
+  /* Floating WhatsApp */
+  .whatsapp{
+    position:fixed;right:18px;bottom:18px;background:#25d366;color:white;border-radius:999px;padding:12px 14px;
+    box-shadow:0 10px 30px rgba(37,211,102,0.18);z-index:9999;text-decoration:none;font-weight:700;
+  }
+
+  /* Lang switch */
+  .lang-switch{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .chip{padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.06);cursor:pointer}
+  .chip.active{background:var(--plata);color:var(--petroleo);font-weight:700}
+
+  /* Responsivity */
+  @media(max-width:900px){
+    .cols-3{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .hero-right{width:100%}
+  }
+  @media(max-width:560px){
+    .cols-3{grid-template-columns:repeat(1,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+    .gallery img{height:120px}
+  }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+
+    <!-- Header / Hero -->
+    <header class="site-header" aria-label="Encabezado">
+      <div style="display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap">
+        <div class="brand">
+          <img src="assets/logo.png" alt="Logo El Estilista" class="logo" />
+          <div class="brand-title">
+            <h1 data-lang="title">El Estilista</h1>
+            <p data-lang="tagline">Barbería premium — estilo y confianza</p>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="lang-switch" role="navigation" aria-label="Seleccionar idioma">
+            <span class="chip active" data-lang-btn="es">ES</span>
+            <span class="chip" data-lang-btn="en">EN</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="top-nav" aria-label="Menú principal" style="margin-top:18px">
+        <a href="#inicio" data-lang="nav_home">Inicio</a>
+        <a href="#servicios" data-lang="nav_services">Servicios</a>
+        <a href="#equipo" data-lang="nav_team">Equipo</a>
+        <a href="#galeria" data-lang="nav_gallery">Galería</a>
+        <a href="#reservas" data-lang="nav_book">Reservas</a>
+        <a href="#contacto" data-lang="nav_contact">Contacto</a>
+      </nav>
+
+      <div class="hero" id="inicio">
+        <div class="hero-left">
+          <h2 style="color:var(--plata)" data-lang="hero_title">Reserva tu estilo con El Estilista</h2>
+          <p data-lang="hero_sub">Experiencia premium, barberos expertos y ambiente exclusivo. Reserva online en segundos.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#reservas" data-lang="cta_reservar">Reservar ahora</a>
+            <a class="btn btn-outline" href="#galeria" data-lang="cta_ver_galeria">Ver galería</a>
+            <a class="btn btn-outline" href="https://instagram.com" target="_blank" rel="noopener" data-lang="cta_instagram">Instagram</a>
+          </div>
+          <div style="margin-top:18px;color:rgba(255,255,255,0.95);font-weight:600">
+            <span data-lang="open_hours">Lun - Vie: 09:00 - 19:00</span>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-hidden="false">
+          <img src="assets/hero.jpg" alt="Interior barbería El Estilista" style="width:100%;height:220px;object-fit:cover;border-radius:8px;margin-bottom:10px" />
+          <div style="font-size:14px;color:var(--plata)"><strong data-lang="highlight_special">Oferta:</strong> <span data-lang="offer_text">Corte + afeitado — 15% off (primer visita)</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Servicios -->
+    <section id="servicios" aria-labelledby="servicios-title">
+      <h2 id="servicios-title" data-lang="sec_services">Servicios y Precios</h2>
+      <div class="grid cols-3" aria-hidden="false">
+        <div class="service">
+          <h3 data-lang="svc_cut">Corte clásico</h3>
+          <div class="price">$15</div>
+          <p data-lang="svc_cut_desc">Corte personalizado, acabado profesional y asesoría de estilo.</p>
+        </div>
+        <div class="service">
+          <h3 data-lang="svc_beard">Afeitado y barba</h3>
+          <div class="price">$12</div>
+          <p data-lang="svc_beard_desc">Afeitado con navaja, perfilado y tratamiento para la piel.</p>
+        </div>
+        <div class="service">
+          <h3 data-lang="svc_combo">Combo Deluxe</h3>
+          <div class="price">$25</div>
+          <p data-lang="svc_combo_desc">Corte + afeitado + masaje capilar breve.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipo -->
+    <section id="equipo" aria-labelledby="equipo-title">
+      <h2 id="equipo-title" data-lang="sec_team">Nuestro Equipo</h2>
+      <div class="team">
+        <div class="member">
+          <img src="assets/team1.jpg" alt="Barbero 1">
+          <strong data-lang="tb_1_name">Carlos</strong>
+          <div data-lang="tb_1_role">Barbero Senior</div>
+        </div>
+        <div class="member">
+          <img src="assets/team2.jpg" alt="Barbero 2">
+          <strong data-lang="tb_2_name">Luis</strong>
+          <div data-lang="tb_2_role">Estilista</div>
+        </div>
+        <div class="member">
+          <img src="assets/team3.jpg" alt="Barbero 3">
+          <strong data-lang="tb_3_name">Andrés</strong>
+          <div data-lang="tb_3_role">Técnico en barba</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria" aria-labelledby="galeria-title">
+      <h2 id="galeria-title" data-lang="sec_gallery">Galería de Cortes</h2>
+      <div class="gallery" role="list">
+        <img src="assets/gallery1.jpg" alt="Corte 1" role="listitem">
+        <img src="assets/gallery2.jpg" alt="Corte 2" role="listitem">
+        <img src="assets/gallery3.jpg" alt="Corte 3" role="listitem">
+        <img src="assets/gallery4.jpg" alt="Corte 4" role="listitem">
+      </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios" aria-labelledby="testimonios-title">
+      <h2 id="testimonios-title" data-lang="sec_testimonials">Testimonios</h2>
+      <div class="grid cols-2">
+        <blockquote style="padding:14px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfbfb)">
+          <p>"Excelente atención, el mejor corte que he tenido. Muy recomendados."</p>
+          <footer>- Diego</footer>
+        </blockquote>
+        <blockquote style="padding:14px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfbfb)">
+          <p>"Ambiente cómodo y profesionales muy atentos."</p>
+          <footer>- Mateo</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Reservas -->
+    <section id="reservas" aria-labelledby="reservas-title">
+      <h2 id="reservas-title" data-lang="sec_booking">Reservas</h2>
+      <div class="booking">
+        <form id="bookingForm" onsubmit="return false" aria-label="Formulario de reservas">
+          <div class="form-row">
+            <input type="text" id="bk_name" placeholder="Nombre" required />
+          </div>
+          <div class="form-row">
+            <input type="tel" id="bk_phone" placeholder="Teléfono (WhatsApp)" required />
+          </div>
+          <div class="form-row">
+            <label for="bk_date" data-lang="bk_date_label">Fecha</label>
+            <input type="date" id="bk_date" required />
+          </div>
+          <div class="form-row">
+            <label for="bk_time" data-lang="bk_time_label">Hora</label>
+            <input type="time" id="bk_time" required />
+          </div>
+          <div class="form-row">
+            <label for="bk_service" data-lang="bk_service_label">Servicio</label>
+            <select id="bk_service" required>
+              <option value="Corte" data-lang="svc_cut">Corte clásico</option>
+              <option value="Barba" data-lang="svc_beard">Afeitado y barba</option>
+              <option value="Combo" data-lang="svc_combo">Combo Deluxe</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <textarea id="bk_notes" placeholder="Notas (opcional)"></textarea>
+          </div>
+
+          <div class="form-row">
+            <button class="btn" id="bk_submit" type="button" aria-label="Reservar">Reservar</button>
+            <button class="btn btn-outline" id="bk_save_local" type="button" aria-label="Guardar local">Guardar en este dispositivo</button>
+          </div>
+
+          <div id="bookingStatus" style="margin-top:8px;color:green;font-weight:700" aria-live="polite"></div>
+        </form>
+
+        <aside style="min-width:260px">
+          <h3 data-lang="side_title">Reservas rápidas</h3>
+          <p data-lang="side_text">Puedes reservar y recibir confirmación por WhatsApp o email.</p>
+          <ul style="padding-left:18px">
+            <li><strong data-lang="side_phone">Tel:</strong> +593999999999</li>
+            <li><strong data-lang="side_address">Dirección:</strong> Calle Principal 123</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" aria-labelledby="contacto-title">
+      <h2 id="contacto-title" data-lang="sec_contact">Contacto</h2>
+      <div class="contact-grid">
+        <div>
+          <p data-lang="contact_text">Escríbenos a través del formulario y te responderemos lo antes posible.</p>
+          <form id="contactForm" onsubmit="return false" aria-label="Formulario de contacto">
+            <div class="form-row">
+              <input type="text" id="ct_name" placeholder="Nombre" required />
+            </div>
+            <div class="form-row">
+              <input type="email" id="ct_email" placeholder="Correo electrónico" required />
+            </div>
+            <div class="form-row">
+              <textarea id="ct_message" placeholder="Tu mensaje" required></textarea>
+            </div>
+            <div class="form-row">
+              <button class="btn" id="ct_send" type="button">Enviar</button>
+            </div>
+            <div id="contactStatus" style="margin-top:8px;color:green;font-weight:700" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div style="background:linear-gradient(180deg,#fff,#fafafa);padding:14px;border-radius:8px">
+          <h3 data-lang="sec_map">Ubicación</h3>
+          <div style="height:220px;border-radius:8px;background:#e6f0f0;display:flex;align-items:center;justify-content:center;color:var(--petroleo);">
+            Mapa (inserta iframe de Google Maps)
+          </div>
+          <div style="margin-top:12px">
+            <a class="btn" href="mailto:el.estilista@example.com" id="emailLink">el.estilista@example.com</a>
+          </div>
+          <div style="margin-top:12px">
+            <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a> · <a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap">
+        <div>© <span id="year"></span> El Estilista</div>
+        <div>·</div>
+        <div><a href="#politica" data-lang="privacy">Política de privacidad</a></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- WhatsApp floating button -->
+  <a class="whatsapp" aria-label="WhatsApp" href="https://wa.me/593999999999?text=Hola%20El%20Estilista%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">
+    WhatsApp
+  </a>
+
+  <!-- Script - Lógica: reservas, contacto y multi-idioma -->
+  <script>
+  // ----------------- Datos multilenguaje -----------------
+  const LANG = {
+    es: {
+      title: "El Estilista",
+      tagline: "Barbería premium — estilo y confianza",
+      nav_home: "Inicio",
+      nav_services: "Servicios",
+      nav_team: "Equipo",
+      nav_gallery: "Galería",
+      nav_book: "Reservas",
+      nav_contact: "Contacto",
+      hero_title: "Reserva tu estilo con El Estilista",
+      hero_sub: "Experiencia premium, barberos expertos y ambiente exclusivo. Reserva online en segundos.",
+      cta_reservar: "Reservar ahora",
+      cta_ver_galeria: "Ver galería",
+      cta_instagram: "Instagram",
+      open_hours: "Lun - Vie: 09:00 - 19:00",
+      highlight_special: "Oferta:",
+      offer_text: "Corte + afeitado — 15% off (primer visita)",
+      sec_services: "Servicios y Precios",
+      svc_cut: "Corte clásico",
+      svc_cut_desc: "Corte personalizado, a
